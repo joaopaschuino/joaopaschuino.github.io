@@ -1,87 +1,502 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seu Nome | Portfólio</title>
+  <meta name="description" content="João Paschuino's personal portfolio — coding projects and studies on GitHub.">
+  <title>João Paschuino | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d0e;
+      --panel: #18181b;
+      --line: #303236;
+      --ink: #f7f7f5;
+      --muted: #b4b7bd;
+      --accent: #b9edc6;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0d1117;
-      color: #e6edf3;
+      font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(42rem 26rem at 50% -10rem, rgba(185, 237, 198, 0.08), transparent 65%),
+        radial-gradient(30rem 20rem at 92% 108%, rgba(56, 189, 248, 0.05), transparent 60%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--ink);
       line-height: 1.6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       min-height: 100vh;
-      padding: 2rem;
+      padding-block: 1.5rem 2.5rem;
     }
 
-    main {
-      max-width: 600px;
-      width: 100%;
+    ::selection {
+      background: rgba(185, 237, 198, 0.28);
+      color: var(--ink);
     }
 
-    h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-      color: #ffffff;
-    }
-
-    .subtitulo {
-      color: #58a6ff;
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-      font-weight: 500;
-    }
-
-    p {
-      color: #8b949e;
-      margin-bottom: 2rem;
-    }
-
-    .links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .shell {
+      width: min(100% - 2rem, 44rem);
+      margin-inline: auto;
     }
 
     a {
-      text-decoration: none;
-      color: #ffffff;
-      background-color: #21262d;
-      border: 1px solid #30363d;
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      transition: background-color 0.2s, border-color 0.2s;
+      color: inherit;
     }
 
-    a:hover {
-      background-color: #30363d;
-      border-color: #8b949e;
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    header.shell {
+      padding-top: 0.25rem;
+    }
+
+    nav[aria-label] {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      padding: 0.35rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.55);
+      box-shadow: inset 0 1px 0 rgba(247, 247, 245, 0.05);
+    }
+
+    nav[aria-label] a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    nav[aria-label] a:hover {
+      color: var(--ink);
+      background: rgba(247, 247, 245, 0.06);
+    }
+
+    main.shell {
+      display: grid;
+      gap: 1.25rem;
+      padding-block: 2.5rem 3rem;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      background:
+        linear-gradient(180deg, rgba(247, 247, 245, 0.03), rgba(247, 247, 245, 0.01)),
+        var(--panel);
+      box-shadow:
+        inset 0 1px 0 rgba(247, 247, 245, 0.05),
+        0 1.25rem 2.5rem -1.75rem rgba(0, 0, 0, 0.7);
+    }
+
+    .avatar {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 4.25rem;
+      height: 4.25rem;
+      border-radius: 1.1rem;
+      background: linear-gradient(135deg, #eafff0 0%, #b9edc6 35%, #5eead4 70%, #38bdf8 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(11, 13, 14, 0.18),
+        0 0.75rem 1.5rem -0.5rem rgba(185, 237, 198, 0.4);
+      color: #0b0d0e;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 9vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .handle {
+      display: inline-block;
+      margin-top: 0.6rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .handle:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .panel {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      background: var(--panel);
+      box-shadow: inset 0 1px 0 rgba(247, 247, 245, 0.04);
+      scroll-margin-top: 1rem;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    .panel > p {
+      color: var(--muted);
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: rgba(247, 247, 245, 0.025);
+      text-decoration: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .project + .project {
+      margin-top: 0.75rem;
+    }
+
+    .project:hover {
+      border-color: rgba(185, 237, 198, 0.45);
+      background: rgba(185, 237, 198, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .project strong {
+      font-weight: 600;
+    }
+
+    .project span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .panel > .handle {
+      margin-top: 1.1rem;
+    }
+
+    .connect-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      gap: 0.75rem;
+    }
+
+    .experience-entry {
+      border-inline-start: 2px solid var(--accent);
+      padding-inline-start: 1rem;
+    }
+
+    .experience-entry h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .experience-entry p:last-child {
+      margin-top: 0.25rem;
+      color: var(--muted);
+    }
+
+    .project [data-stars] {
+      color: var(--accent);
+    }
+
+    .commit-list {
+      list-style: none;
+    }
+
+    .commit-list li {
+      display: grid;
+      gap: 0.2rem;
+      padding-block: 0.55rem;
+      overflow-wrap: anywhere;
+    }
+
+    .commit-list li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    .commit-list time {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer.shell {
+      padding-block: 0.5rem 0.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      header.shell,
+      main.shell > section,
+      footer.shell {
+        animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+      }
+
+      #sobre {
+        animation-delay: 0.07s;
+      }
+
+      #connect {
+        animation-delay: 0.12s;
+      }
+
+      #experience {
+        animation-delay: 0.17s;
+      }
+
+      #projetos {
+        animation-delay: 0.22s;
+      }
+
+      footer.shell {
+        animation-delay: 0.27s;
+      }
+    }
+
+    @media (max-width: 26rem) {
+      body {
+        padding-block: 1rem 2rem;
+      }
+
+      nav[aria-label] {
+        padding: 0.3rem;
+        border-radius: 1rem;
+      }
+
+      nav[aria-label] a {
+        padding: 0.4rem 0.45rem;
+        font-size: 0.85rem;
+      }
+
+      main.shell {
+        gap: 1rem;
+        padding-block: 2rem 2.5rem;
+      }
+
+      .hero {
+        gap: 1rem;
+        padding: 1.25rem;
+        border-radius: 1rem;
+      }
+
+      .avatar {
+        width: 3.75rem;
+        height: 3.75rem;
+        border-radius: 0.95rem;
+        font-size: 1.15rem;
+      }
+
+      .panel {
+        padding: 1.25rem;
+        border-radius: 1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Olá, eu sou [Seu Nome]</h1>
-    <div class="subtitulo">Desenvolvedor(a) &amp; Criador(a) de Projetos</div>
-    <p>
-      Bem-vindo à minha página no GitHub Pages. Aqui compartilho meus projetos de código,
-      estudos e formas de entrar em contato.
-    </p>
-    <div class="links">
-      <a href="https://github.com/seu-usuario" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/seu-usuario" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:seuemail@exemplo.com">E-mail</a>
-    </div>
+  <header class="shell">
+    <nav aria-label="Main navigation">
+      <a href="#inicio">Home</a>
+      <a href="#sobre">About</a>
+      <a href="#connect">Connect</a>
+      <a href="#experience">Experience</a>
+      <a href="#projetos">Projects</a>
+    </nav>
+  </header>
+  <main class="shell" id="inicio">
+    <section class="hero" aria-labelledby="nome">
+      <div class="avatar" aria-hidden="true">JP</div>
+      <div>
+        <p class="eyebrow">PERSONAL PORTFOLIO</p>
+        <h1 id="nome">João Paschuino</h1>
+        <a class="handle" href="https://github.com/joaopaschuino">@joaopaschuino</a>
+      </div>
+    </section>
+    <section class="panel" id="sobre">
+      <h2>About</h2>
+      <p>This is where I share my coding projects and what I'm learning.</p>
+    </section>
+    <section class="panel" id="connect">
+      <h2>Connect</h2>
+      <div class="connect-links">
+        <a class="project" href="https://github.com/joaopaschuino">
+          <strong>GitHub</strong>
+          <span>@joaopaschuino</span>
+        </a>
+      </div>
+    </section>
+    <section class="panel" id="experience">
+      <h2>Experience</h2>
+      <article class="experience-entry">
+        <p class="eyebrow">PERSONAL PROJECTS</p>
+        <h3>Spec Kit extension development</h3>
+        <p>Building an extension for spec-driven workflows across multiple repositories.</p>
+      </article>
+    </section>
+    <section class="panel" id="projetos">
+      <h2>Projects</h2>
+      <a class="project" href="https://github.com/joaopaschuino/speckit-multirepo">
+        <strong>speckit-multirepo</strong>
+        <span>A Spec Kit extension that centralizes specifications and coordinates implementation across repositories in dependency order.</span>
+        <span data-stars="speckit-multirepo" hidden></span>
+      </a>
+      <a class="project" href="https://github.com/joaopaschuino/joaopaschuino.github.io">
+        <strong>Personal portfolio</strong>
+        <span>A static site hosted on GitHub Pages.</span>
+        <span data-stars="joaopaschuino.github.io" hidden></span>
+      </a>
+      <a class="handle" href="https://github.com/joaopaschuino?tab=repositories">View all repositories →</a>
+    </section>
+    <section class="panel" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Recent activity</h2>
+      <p id="commit-status" role="status" hidden></p>
+      <ul class="commit-list" id="commits" hidden></ul>
+      <a class="handle" href="https://github.com/joaopaschuino/speckit-multirepo/commits">View commit history on GitHub</a>
+    </section>
   </main>
+  <footer class="shell">João Paschuino · GitHub Pages</footer>
+  <script>
+    const owner = 'joaopaschuino';
+    const cacheTtl = 3 * 60 * 60 * 1000;
+
+    async function github(path, parse) {
+      const key = 'portfolio-github:v1:' + path;
+      let cached;
+      try {
+        cached = JSON.parse(localStorage.getItem(key));
+      } catch {}
+      if (cached && Date.now() - cached.savedAt < cacheTtl) return cached.value;
+      try {
+        const response = await fetch('https://api.github.com/repos/' + owner + '/' + path, {
+          signal: AbortSignal.timeout(8000)
+        });
+        if (!response.ok) throw new Error('GitHub request failed');
+        const value = parse(await response.json());
+        try {
+          localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), value }));
+        } catch {}
+        return value;
+      } catch (error) {
+        if (cached) return cached.value;
+        throw error;
+      }
+    }
+
+    document.querySelectorAll('[data-stars]').forEach((badge) => {
+      github(badge.dataset.stars, ({ stargazers_count: count }) => {
+        if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid star count');
+        return count;
+      })
+        .then((count) => {
+          badge.textContent = count.toLocaleString('en') + (count === 1 ? ' star' : ' stars');
+          badge.hidden = false;
+        })
+        .catch(() => {});
+    });
+
+    const commitStatus = document.getElementById('commit-status');
+    const commitList = document.getElementById('commits');
+    commitStatus.textContent = 'Loading recent commits…';
+    commitStatus.hidden = false;
+
+    github('speckit-multirepo/commits?per_page=3', (rows) =>
+      rows.slice(0, 3).map(({ sha, commit }) => ({
+        sha,
+        message: commit.message.split(/\r?\n/, 1)[0],
+        date: commit.committer.date
+      }))
+    )
+      .then((commits) => {
+        if (commits.length === 0) {
+          commitStatus.textContent = 'No recent commits to show.';
+          commitStatus.hidden = false;
+          return;
+        }
+        const items = commits.map(({ sha, message, date }) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = 'https://github.com/joaopaschuino/speckit-multirepo/commit/' + encodeURIComponent(sha);
+          link.textContent = message;
+          const time = document.createElement('time');
+          time.dateTime = date;
+          time.textContent = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date));
+          item.append(link, time);
+          return item;
+        });
+        commitList.replaceChildren(...items);
+        commitList.hidden = false;
+        commitStatus.hidden = true;
+      })
+      .catch(() => {
+        commitStatus.textContent = 'Recent commits are unavailable right now.';
+        commitStatus.hidden = false;
+      });
+  </script>
 </body>
 </html>
